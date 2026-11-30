@@ -1,8 +1,10 @@
 package wordPackage;
 
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Comparator;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Scanner;
@@ -29,15 +31,15 @@ public class WordController {
 	public void insWord(Scanner s) {
 		System.out.print("등록할 영단어 : ");
 		String word = s.nextLine();
-		if(voca.contains(new Word(word))) {
+		if (voca.contains(new Word(word))) {
 			System.out.println("이미 존재하는 단어입니다.");
 			return;
 		}
 		List<String> insertMean = new ArrayList<>();
-		while(true) {			
+		while (true) {
 			System.out.print("<" + word + ">의 뜻 : (종료 : 0)");
 			String mean = s.nextLine();
-			if(mean.equals("0")) {
+			if (mean.equals("0")) {
 				break;
 			}
 			insertMean.add(mean);
@@ -46,7 +48,7 @@ public class WordController {
 	}
 
 	public void srchWord(Scanner s) {
-		int index = 0;
+//		int index = 0;
 		System.out.print("검색할 영단어 : ");
 		String word = s.nextLine();
 		int indexof = voca.indexOf(new Word(word));
@@ -61,7 +63,7 @@ public class WordController {
 //		if (index == 0) {
 //			System.out.println("등록되지 않은 영단어입니다.");
 //		}
-		if(indexof !=-1) {
+		if (indexof != -1) {
 			voca.get(indexof).prnMean();
 			return;
 		}
@@ -73,7 +75,7 @@ public class WordController {
 		System.out.print("수정할 영단어 번호 : ");
 		int wordNum = s.nextInt() - 1;
 		s.nextLine();
-		if(!(wordNum<voca.size()&&wordNum>=0)) {
+		if (!(wordNum < voca.size() && wordNum >= 0)) {
 			System.out.println("존재하지 않는 번호입니다.");
 		}
 		Word word = voca.get(wordNum);
@@ -94,24 +96,24 @@ public class WordController {
 				String addMean = s.nextLine();
 				Word w = getWord(word);
 				w.addMean(addMean);
-				voca.set(wordNum,w);
+				voca.set(wordNum, w);
 				break;
 			case 2:
 				System.out.print("수정할 뜻 번호 : ");
-				int revMean = s.nextInt()-1;
+				int revMean = s.nextInt() - 1;
 				s.nextLine();
 				System.out.print("수정할 내용 : ");
 				String repMean = s.nextLine();
 				w = getWord(word);
 				w.getMean().set(revMean, repMean);
-				voca.set(wordNum,w);
+				voca.set(wordNum, w);
 				break;
 			case 3:
 				System.out.print("삭제할 뜻 번호 : ");
-				int remMean = s.nextInt()-1;
+				int remMean = s.nextInt() - 1;
 				w = getWord(word);
 				w.getMean().remove(remMean);
-				voca.set(wordNum,w);
+				voca.set(wordNum, w);
 				break;
 			default:
 				System.out.println("존재하지 않는 옵션입니다.");
@@ -160,10 +162,35 @@ public class WordController {
 //			System.out.println("등록되지 않은 영단어입니다.");
 //		}
 		boolean ok = voca.remove(new Word(word));
-		System.out.println(ok?"삭제완료":"없는 단어입니다.");
+		System.out.println(ok ? "삭제완료" : "없는 단어입니다.");
 
 	}
-	
+// 	내 코드
+	public void toFile() throws IOException {
+		Iterator<Word> it = voca.iterator();
+
+		BufferedWriter br = new BufferedWriter(new FileWriter("word.txt"));
+		while (it.hasNext()) {
+			String data = it.next().toString()+"\n"; // 쓸 데이터
+			br.write(data);
+		}
+		br.close();
+
+	}
+//	강사님 코드
+	public void printBook() throws IOException {
+		BufferedWriter br = new BufferedWriter(new FileWriter("word.txt"));
+		
+		StringBuffer sb = new StringBuffer();
+		sb.append("----단어장---\n");
+		for(Word w : voca) {
+			sb.append(w.toString());
+			sb.append("\n");
+		}
+		br.write(sb.toString());
+		br.close();
+	}
+
 	public Word getWord(Word word) {
 		Word w = new Word();
 		w.setWord(word.getWord());

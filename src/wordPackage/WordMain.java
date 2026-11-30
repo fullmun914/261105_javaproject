@@ -1,10 +1,11 @@
 package wordPackage;
 
+import java.io.IOException;
 import java.util.Scanner;
 
 public class WordMain {
 
-	public static void main(String[] args) {
+	public static void main(String[] args) throws IOException {
 		Scanner s = new Scanner(System.in);
 		WordController wc = new WordController();
 		int op = 0;
@@ -12,7 +13,7 @@ public class WordMain {
 			try {
 				System.out.println("-------------------MENU-------------------");
 				System.out.println("1. 단어 등록\t2. 단어 검색\t3. 단어 수정");
-				System.out.println("4. 모든 단어 보기\t5. 단어 삭제\t6. 종료");
+				System.out.println("4. 모든 단어 보기\t5. 단어 삭제\t6. 파일로 내보내기\n7. 종료");
 				System.out.print("메뉴 선택 > ");
 				op = s.nextInt();
 				s.nextLine();
@@ -37,6 +38,9 @@ public class WordMain {
 				case 5:
 					wc.remWord(s);
 					break;
+				case 6:
+					wc.printBook();
+					break;
 				default:
 					System.out.println("VOCA 종료");
 					break;
@@ -48,7 +52,7 @@ public class WordMain {
 				System.out.println("다시 입력해주세요.");
 				op=s.nextInt();
 			}
-		} while (op != 6);
+		} while (op != 7);
 		s.close();
 	}
 

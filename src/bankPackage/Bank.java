@@ -1,32 +1,54 @@
 package bankPackage;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
-import java.util.Scanner;
+import java.util.TreeMap;
 
 public class Bank {
 
 	
-	List<String> bank = new ArrayList<>();
-	static int index=1;
+	Map<Integer,String> bank = new TreeMap<>();
+	static int index=3000;
 	
 	public Bank() {
-		bank.add("우리은행");
-		bank.add("신한은행");
+		bank.put(1000,"우리은행");
+		bank.put(2000,"신한은행");
 	}
 	
+	public Bank(String s) {
+		bank.put(index,s);
+		index+=1000;
+	}
+
 	public void addBank(String s) {
-		bank.add(s);
+		bank.put(index,s);
+		index+=1000;
 	}
 	public void prnBank() {
-		for(String i : bank) {
-			System.out.print(index+". "+i+"\t");
-			index++;
+		for(Integer i : bank.keySet()) {
+			System.out.print((i/1000)+"."+bank.get(i)+"\t");
 		}
 		System.out.println();
-		index=1;
+	}
+
+	public Map<Integer, String> getBank() {
+		return bank;
+	}
+
+	public void setBank(Map<Integer, String> bank) {
+		this.bank = bank;
+	}
+
+	public static int getIndex() {
+		return index;
+	}
+
+	public static void setIndex(int index) {
+		Bank.index = index;
+	}
+
+	@Override
+	public String toString() {
+		return "Bank [bank=" + bank + "]";
 	}
 
 }

@@ -1,6 +1,7 @@
 package bankPackage;
 
 import java.util.Map;
+import java.util.Objects;
 import java.util.TreeMap;
 
 public class Bank {
@@ -49,6 +50,23 @@ public class Bank {
 	@Override
 	public String toString() {
 		return "Bank [bank=" + bank + "]";
+	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(bank);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		Bank other = (Bank) obj;
+		return Objects.equals(bank, other.bank);
 	}
 
 }

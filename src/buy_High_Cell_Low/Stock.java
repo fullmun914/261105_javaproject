@@ -16,7 +16,7 @@ public class Stock {
 		this.stockValue = value;
 	}
 	public boolean ranSitu() {
-		int yOrn = (int)Math.random()*2;
+		int yOrn = (int)(Math.random()*2);
 		if(yOrn==0) {
 			stockSitu=false;
 		}else {
@@ -24,19 +24,22 @@ public class Stock {
 		}
 		return stockSitu;
 	}
+	public boolean ranDel() {
+		int yOrn = (int)(Math.random()*100);
+		if(yOrn<95) {
+			stockDel=false;
+		}else {
+			stockDel=true;
+		}
+		return stockDel;
+	}
 	public int getStockCount() {
 		return stockCount;
 	}
 	public void setStockCount(int stockCount) {
-		this.stockCount = stockCount;
+		this.stockCount += stockCount;
 	}
 	public boolean isStockSitu() {
-		int yOrn = (int)Math.random()*2;
-		if(yOrn==0) {
-			stockSitu=false;
-		}else {
-			stockSitu=true;
-		}
 		return stockSitu;
 	}
 	public void setStockSitu(boolean stockSitu) {
@@ -53,19 +56,15 @@ public class Stock {
 	}
 	public double getStockPercent() {
 		double ran = (double)((Math.random()*this.stockRanRange)+this.stockRanStart)/100;
-		if(!stockSitu) {
-			ran*=-1;
-		}
+		if (!stockSitu) {
+	        ran *= -1;
+	    }
 		return ran;
 	}
 	public void setStockValue(int stockValue) {
-		this.stockPercent = stockValue;
+		this.stockValue = stockValue;
 	}
 	public boolean isStockDel() {
-		int ran = (int)(Math.random()*100)+1;
-		if(ran>95) {
-			stockDel=true;
-		}
 		return stockDel;
 	}
 	public void setStockDel(boolean stockDel) {

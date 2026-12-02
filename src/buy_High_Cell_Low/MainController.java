@@ -6,6 +6,7 @@ import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Scanner;
@@ -65,6 +66,7 @@ public class MainController {
 			id = idInfo[0].replace("id : ", "");
 			record = Integer.parseInt(idInfo[1].replace("record : ", "").replace("원", ""));
 			recordList.put(id, record);
+		
 		}
 		br.close();
 	}
@@ -136,19 +138,33 @@ public class MainController {
 
 //	게임 주의사항 및 규칙
 	public void rule() {
-		for (int i = 1;; i++) {
-			System.out.println("----------------------------RULE----------------------------");
-			System.out.println(i++ + ". 실제 투자 종목과 이름만 유사할 뿐 관계가 일절 없습니다.");
-			System.out.println(i++ + ". 투자할 수 있는 종목은 코인 3개, 주식 3개, 저축 1개로 총 7개의 상품이 있습니다.");
-			System.out.println(i++ + ". 상승과 하락은 랜덤으로 책정됩니다.");
-			System.out.println(i++ + ". 파산 시 게임은 바로 종료됩니다.");
-			System.out.println(i++ + ". 예금해놓은 돈이 있을 시 종료되지 않고 만기 될 때까지 쉽니다.");
-			System.out.println(i++ + ". 주식 회사는 5퍼센트 확률로 부도날 수 있습니다.");
-			System.out.println(i++ + ". 코인 회사는 10퍼센트 확률로 상장폐지될 수 있습니다.");
-			System.out.println(i++ + ". 은행은 처음 입금하고 3분기가 지나야 만기되어 만기 전까지 돈을 입출금할 수 없습니다.");
-			System.out.println();
-			break;
+		int i = 1;
+		System.out.println("----------------------------RULE----------------------------");
+		System.out.println(i++ + ". 실제 투자 종목과 이름만 유사할 뿐 관계가 일절 없습니다.");
+		System.out.println(i++ + ". 투자할 수 있는 종목은 코인 3개, 주식 3개, 저축 1개로 총 7개의 상품이 있습니다.");
+		System.out.println(i++ + ". 상승과 하락은 랜덤으로 책정됩니다.");
+		System.out.println(i++ + ". 파산 시 게임은 바로 종료됩니다.");
+		System.out.println(i++ + ". 예금해놓은 돈이 있을 시 종료되지 않고 만기 될 때까지 쉽니다.");
+		System.out.println(i++ + ". 주식 회사는 5퍼센트 확률로 부도날 수 있습니다.");
+		System.out.println(i++ + ". 코인 회사는 10퍼센트 확률로 상장폐지될 수 있습니다.");
+		System.out.println(i++ + ". 적금은 처음 입금하고 3분기가 지나야 만기되어 만기 전까지 돈을 입출금할 수 없습니다.");
+		System.out.println(i++ + ". 적금은 18분기부터는 진행할 수 없습니다.");
+		System.out.println();
+	}
+
+	public void rank() throws IOException {
+		scanRank();
+		String strId[] = new String[recordList.size()];
+		int index = 0;
+		for(String i : recordList.keySet()) {
+			strId[index] = i;
+			index++;
 		}
+		Arrays.sort(strId);
+		for(int i=1; i<=10; i++) {
+			System.out.println(i+"등 >> id : "+strId[i-1]+", record : "+recordList.get(strId[i-1]));
+		}
+		
 	}
 
 }

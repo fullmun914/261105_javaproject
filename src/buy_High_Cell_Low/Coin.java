@@ -15,29 +15,41 @@ public class Coin {
 		this.coinRanStart = start;
 		this.coinValue = value;
 	}
-	public int getCoinCount() {
-		return coinCount;
-	}
-	public void setCoinCount(int coinCount) {
-		this.coinCount = coinCount;
-	}
-	public double getCoinPercent() {
-		double ran = (double)((Math.random()*this.coinRanRange)+this.coinRanStart)/100;
-		if(!coinSitu) {
-			ran*=-1;
-		}
-		return ran;
-	}
-	public void setCoinValue(int coinValue) {
-		this.coinPercent = coinValue;
-	}
-	public boolean isCoinSitu() {
-		int yOrn = (int)Math.random()*2;
+	public boolean ranSitu() {
+		int yOrn = (int)(Math.random()*2);
 		if(yOrn==0) {
 			coinSitu=false;
 		}else {
 			coinSitu=true;
 		}
+		return coinSitu;
+	}
+	public boolean ranDel() {
+		int yOrn = (int)(Math.random()*100);
+		if(yOrn<98) {
+			coinDel=false;
+		}else {
+			coinDel=true;
+		}
+		return coinDel;
+	}
+	public int getCoinCount() {
+		return coinCount;
+	}
+	public void setCoinCount(int coinCount) {
+		this.coinCount += coinCount;
+	}
+	public double getCoinPercent() {
+		double ran = (double)((Math.random()*this.coinRanRange)+this.coinRanStart)/100;
+		if (!coinSitu) {
+	        ran *= -1;
+	    }
+		return ran;
+	}
+	public void setCoinValue(int coinValue) {
+		this.coinValue = coinValue;
+	}
+	public boolean isCoinSitu() {
 		return coinSitu;
 	}
 	public void setCoinSitu(boolean coinSitu) {
@@ -53,10 +65,6 @@ public class Coin {
 		return coinRanStart;
 	}
 	public boolean isCoinDel() {
-		int ran = (int)(Math.random()*100)+1;
-		if(ran>100) {
-			coinDel=true;
-		}
 		return coinDel;
 	}
 	public int getCoinValue() {

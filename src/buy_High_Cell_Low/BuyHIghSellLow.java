@@ -12,6 +12,7 @@ public class BuyHIghSellLow {
 		String id = "";
 //		test용
 //		g.gameStart(s);
+		c.rank();
 //		---------------------------
 		int mainOp = 0, gameOp;
 		do {
@@ -24,17 +25,20 @@ public class BuyHIghSellLow {
 				id = c.login(s);
 				while(id!=null) {
 					System.out.println("<<<<<<"+id+"님 환영합니다!>>>>>>");
-					System.out.println("1. 게임시작 | 2. 게임방법 및 주의사항 | 3. 로그아웃");
+					System.out.println("1. 게임시작 | 2. 게임방법 및 주의사항 | 3. 랭크보기 | 4. 로그아웃");
 					System.out.print("\n어떤 메뉴를 실행하시겠습니까? > ");
 					gameOp=s.nextInt();
 					switch(gameOp) {
 					case 1:
 						g.gameStart(s);
+						c.writeRank(id, g.getMoney());
 						break;
 					case 2:
 						c.rule();
 						break;
-					case 3:
+					case 3 : 
+						c.rank();
+					case 4:
 						System.out.println("로그아웃 하셨습니다.");
 						id=null;
 						break;

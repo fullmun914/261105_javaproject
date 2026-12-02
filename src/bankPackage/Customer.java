@@ -127,7 +127,8 @@ public class Customer {
 		}
 //		situation + " " + change + "원, 총 " + addBalance + "원\n"
 		String read[] = lastLine.split("원, 총 ");
-		read[0].;
+//		read[0].substring(read[0].indexOf(" ")+1);
+		this.setBalance(Integer.parseInt(read[1].substring(0, read[1].indexOf("원"))));
 		br.close();
 	}
 

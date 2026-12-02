@@ -1,0 +1,1 @@
+id : user, record : 100000원

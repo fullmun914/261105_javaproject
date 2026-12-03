@@ -24,7 +24,7 @@ public class BuyHIghSellLow {
 			case 1:
 				id = c.login(s);
 				while(id!=null) {
-					System.out.println("<<<<<<"+id+"님 환영합니다!>>>>>>");
+					System.out.println("<<<<<<"+id+"님 환영합니다!>>>>>>\n");
 					System.out.println("1. 게임시작 | 2. 게임방법 및 주의사항 | 3. 랭크보기 | 4. 로그아웃");
 					System.out.print("\n어떤 메뉴를 실행하시겠습니까? > ");
 					gameOp=s.nextInt();

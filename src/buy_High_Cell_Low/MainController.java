@@ -154,15 +154,24 @@ public class MainController {
 
 	public void rank() throws IOException {
 		scanRank();
-		String strId[] = new String[recordList.size()];
+		String strId[][] = new String[recordList.size()][2];
 		int index = 0;
 		for(String i : recordList.keySet()) {
-			strId[index] = i;
+			strId[index][0] = recordList.get(i).toString();
+			strId[index][1] = i;
 			index++;
 		}
-		Arrays.sort(strId);
+		for(int i=0;i<index;i++) {
+			for(int j=i+1;j<index;j++) {
+				if(Integer.parseInt(strId[i][0])<Integer.parseInt(strId[j][0])) {
+					String stor[] = strId[i];
+					strId[i]=strId[j];
+					strId[j] = stor;
+				}
+			}
+		}
 		for(int i=1; i<=10&&i<=strId.length; i++) {
-			System.out.println(i+"등 >> id : "+strId[i-1]+", record : "+recordList.get(strId[i-1]));
+			System.out.println(i+"등 >> id : "+strId[i-1][1]+", record : "+strId[i-1][0]+"원");
 		}
 		
 	}

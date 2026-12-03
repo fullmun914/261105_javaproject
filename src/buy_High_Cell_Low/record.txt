@@ -1,1 +1,6 @@
-id : user, record : 100000원
+id : user, record : 1원
+id : aaa, record : 5원
+id : bbb, record : 3원
+id : ccc, record : 2원
+id : ddd, record : 4원
+id : eee, record : 9원

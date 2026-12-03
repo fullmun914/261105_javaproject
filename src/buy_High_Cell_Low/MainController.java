@@ -161,7 +161,7 @@ public class MainController {
 			index++;
 		}
 		Arrays.sort(strId);
-		for(int i=1; i<=10; i++) {
+		for(int i=1; i<=10&&i<=strId.length; i++) {
 			System.out.println(i+"등 >> id : "+strId[i-1]+", record : "+recordList.get(strId[i-1]));
 		}
 		

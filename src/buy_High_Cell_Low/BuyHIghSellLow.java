@@ -12,7 +12,7 @@ public class BuyHIghSellLow {
 		String id = "";
 //		test용
 //		g.gameStart(s);
-		c.rank();
+//		c.rank();
 //		---------------------------
 		int mainOp = 0, gameOp;
 		do {
@@ -38,6 +38,7 @@ public class BuyHIghSellLow {
 						break;
 					case 3 : 
 						c.rank();
+						break;
 					case 4:
 						System.out.println("로그아웃 하셨습니다.");
 						id=null;
@@ -57,7 +58,7 @@ public class BuyHIghSellLow {
 				System.out.println("존재하지 않는 메뉴입니다. 다시 눌러주세요.");
 				break;
 			}
-		} while (mainOp != 3);
+		} while (mainOp != 4);
 
 		s.close();
 	}
